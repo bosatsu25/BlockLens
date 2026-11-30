@@ -16,7 +16,7 @@ No malicious code, tampered asset or leaked credential was found.
 | Mixins and entrypoints | Every `@Mixin` target, the mixin plugin, `fabric.mod.json` entrypoints | Targets are rendering and client-world classes (renderers, section compiler, sprite and model loading, entity storage). Nothing hooks login, session, chat or networking. The `Minecraft` mixin only clears BlockLens's own analyzer, scene-filter and builder-assist state when the level changes. |
 | CI scripts | Python and PowerShell helpers for shell-outs, `eval`, deserialization, archive extraction, network | The only subprocess is the JDK `jfr` tool with an argument list. Downloads exist only in the two compatibility preparers. |
 | Test downloads | Third-party mods for the shader, Vulkan and BBE matrices | Pinned by size, SHA-256 and SHA-512; HTTPS to `cdn.modrinth.com` / `api.modrinth.com` only, redirects rejected, responses size-bounded. |
-| Workflows | Triggers, token permissions, action pinning, credential persistence, expression injection, secrets | `pull_request` only (no `pull_request_target` or `workflow_run`); every workflow defaults to `contents: read`; only the release job writes; every action pinned to a commit SHA; every checkout uses `persist-credentials: false`; no secrets; only boolean inputs are expanded. |
+| Workflows | Triggers, token permissions, action pinning, credential persistence, expression injection, secrets | Entry points are `pull_request` (fork code runs with a read-only token and no secrets), `push` to `main` only, `workflow_dispatch` (needs repository write access) and `workflow_call` between these workflows; no `pull_request_target`, `workflow_run` or comment trigger. Every workflow defaults to `contents: read`; only the release job writes (`contents: write`, reached only from a `main` push or a manual run); every action pinned to a commit SHA; every checkout uses `persist-credentials: false`; no secrets; only boolean inputs are expanded. |
 | History | All 699 commits for provider token patterns, private keys and credential-like file names; files ever added | No credential. The only private-key strings are the release audit's own block list. No binary was ever committed. |
 | Build dependencies | Plugin and dependency versions, repository list | Every version is fixed (no dynamic or snapshot versions). One gap, fixed below: the TerraformersMC repository could answer for any group. |
 
@@ -32,12 +32,15 @@ No malicious code, tampered asset or leaked credential was found.
   container; third-party containers, sources, local paths, logs, saves and secret markers are
   rejected ([runtime-packaging.md](runtime-packaging.md), [release-readiness.md](release-readiness.md)).
   Every release carries `SHA256SUMS.txt` for its JARs ([ci-release.md](ci-release.md)).
-- **Contract.** `scripts/test_workflow_security.py` fails if an action is not pinned to a commit SHA,
-  a workflow gains `pull_request_target`, `workflow_run` or `issue_comment`, a workflow's default
-  token is more than `contents: read`, any job but `release` gains a write permission, a checkout
-  keeps credentials, a workflow expands a secret or a pull request's title, body or branch name, a
-  third-party Gradle repository loses its content filter, or a dependency or plugin version becomes
-  dynamic.
+- **Contract.** `scripts/test_workflow_security.py` fails if an action is not pinned to a commit SHA;
+  a workflow gains a trigger outside its allowlist (above) or `push` stops being limited to `main`;
+  a workflow's default token is more than `contents: read`; any job but `release` gains a write
+  permission or uses a shorthand such as `write-all`; a checkout keeps credentials; a workflow
+  expands a secret or a pull request's title, body or branch name; a third-party Gradle repository
+  loses its content filter; the plugin repositories in `settings.gradle` differ from Fabric, the
+  Gradle Plugin Portal, Google's Central mirror and Central; a repository is declared anywhere but
+  `build.gradle` and `settings.gradle`; or a dependency, plugin or `gradle.properties` version
+  becomes dynamic.
 - **Reporting.** [`SECURITY.md`](../../SECURITY.md) says how to report a vulnerability privately.
 
 ## 3. Owner decisions (repository settings, not source)

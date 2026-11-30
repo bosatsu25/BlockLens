@@ -18,6 +18,16 @@ UNFILTERED_REPOSITORIES = {
     "https://maven-central.storage-download.googleapis.com/maven2/",
     "https://maven.fabricmc.net/",
 }
+# Every entry point a workflow may have. pull_request runs fork code with a read-only token and no
+# secrets; push runs only for main; workflow_dispatch needs write access to the repository;
+# workflow_call is reachable only from these workflows.
+ALLOWED_TRIGGERS = {
+    "ci.yml": {"pull_request", "push", "workflow_dispatch"},
+    "bbe-compatibility.yml": {"workflow_call", "workflow_dispatch"},
+    "external-compatibility.yml": {"workflow_call", "workflow_dispatch"},
+    "connected-native.yml": {"workflow_call"},
+    "pack-cost.yml": {"workflow_call"},
+}
 
 
 def code_lines(path):
@@ -42,6 +52,11 @@ def job_permissions(path):
         if job and line == "    permissions:":
             jobs[job], in_permissions = {}, True
             continue
+        scalar = re.match(r"^    permissions: *(\S.*)$", line)
+        if job and scalar:
+            # write-all, read-all or an inline mapping: record it so the caller rejects it.
+            jobs[job] = {"<scalar>": scalar.group(1)}
+            continue
         if in_permissions:
             entry = re.match(r"^      ([a-z-]+): *([a-z-]+)$", line)
             if entry:
@@ -64,12 +79,24 @@ class WorkflowSecurityTest(unittest.TestCase):
                 self.assertRegex(used.group(1), r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+@[0-9a-f]{40}$",
                                  f"{path.name}:{number} must pin a commit SHA, not a tag or branch")
 
-    def test_no_trigger_runs_untrusted_code_with_write_access_or_secrets(self):
-        # pull_request_target and workflow_run run with the base repository's token and secrets.
+    def test_every_trigger_is_on_the_allowlist(self):
+        # pull_request_target, workflow_run and comment triggers run with the base repository's token
+        # and secrets, so a pull request could steer them.
+        self.assertEqual(set(ALLOWED_TRIGGERS), {path.name for path in WORKFLOWS}, "a workflow was added or renamed")
         for path in WORKFLOWS:
-            for number, line in code_lines(path):
-                for trigger in ("pull_request_target", "workflow_run", "issue_comment"):
-                    self.assertNotRegex(line, rf"^\s*{trigger}:", f"{path.name}:{number}")
+            lines = [line for _, line in code_lines(path)]
+            self.assertIn("on:", lines, f"{path.name} must use the block form of on:")
+            triggers = set()
+            for line in lines[lines.index("on:") + 1:]:
+                if line and not line.startswith(" "):
+                    break
+                found = re.match(r"^  ([a-z_]+):", line)
+                if found:
+                    triggers.add(found.group(1))
+            self.assertEqual(ALLOWED_TRIGGERS[path.name], triggers, path.name)
+        ci = [line for _, line in code_lines(WORKFLOWS[[p.name for p in WORKFLOWS].index("ci.yml")])]
+        push = ci.index("  push:")
+        self.assertEqual(["    branches:", "      - main"], ci[push + 1:push + 3], "push runs only for main")
 
     def test_every_workflow_defaults_to_a_read_only_token(self):
         for path in WORKFLOWS:
@@ -87,6 +114,8 @@ class WorkflowSecurityTest(unittest.TestCase):
         grants = set()
         for path in WORKFLOWS:
             for job, permissions in job_permissions(path).items():
+                self.assertNotIn("<scalar>", permissions,
+                                 f"{path.name}:{job} must list permissions one by one, not {permissions.get('<scalar>')}")
                 for permission, level in permissions.items():
                     self.assertIn(level, ("read", "write", "none"), f"{path.name}:{job}:{permission}")
                     if level == "write":
@@ -135,6 +164,41 @@ class BuildRepositorySecurityTest(unittest.TestCase):
                 self.assertRegex(block, r"content \{\s*includeGroup", f"{url} must declare a content filter")
         self.assertIn("https://maven.terraformersmc.com/", urls)
         self.assertIn("https://api.modrinth.com/maven", urls)
+
+    def test_plugin_repositories_are_the_allowlisted_ones(self):
+        # Plugins run as build code; settings.gradle may only name these sources.
+        text = (ROOT / "settings.gradle").read_text(encoding="utf-8")
+        block = text[text.index("pluginManagement {"):text.index("rootProject.name")]
+        entries = [line.strip() for line in block.splitlines()
+                   if line.strip() and not line.strip().startswith("//")
+                   and line.strip() not in ("pluginManagement {", "repositories {", "}")]
+        self.assertEqual([
+            "maven { url = 'https://maven.fabricmc.net/' }",
+            "gradlePluginPortal()",
+            "maven { url = 'https://maven-central.storage-download.googleapis.com/maven2/' }",
+            "mavenCentral()",
+        ], entries)
+
+    def test_repositories_are_declared_only_in_the_two_audited_places(self):
+        files = sorted(ROOT.glob("*.gradle")) + sorted(ROOT.glob("*/build.gradle")) \
+            + sorted((ROOT / "gradle").glob("*.gradle")) + sorted((ROOT / "versions").glob("*/build.gradle"))
+        declaring = sorted(path.relative_to(ROOT).as_posix() for path in files
+                           if re.search(r"^\s*repositories\s*\{", path.read_text(encoding="utf-8"), re.M))
+        self.assertEqual(["build.gradle", "settings.gradle"], declaring)
+
+    def test_version_properties_are_fixed(self):
+        # Build files interpolate these, so a dynamic selector here would pass the declaration check.
+        dynamic = re.compile(r"(latest\.|SNAPSHOT|\+$|[\[\]()]|^\s*$)")
+        properties = {}
+        for line in (ROOT / "gradle.properties").read_text(encoding="utf-8").splitlines():
+            found = re.match(r"^([a-z0-9_]+)=(.*)$", line)
+            if found:
+                properties[found.group(1)] = found.group(2)
+        versions = {key: value for key, value in properties.items()
+                    if key.endswith("_version") or key.startswith("fabric_api_")}
+        self.assertTrue({"loom_version", "loader_version", "modmenu_version", "fabric_api_26_3"} <= set(versions))
+        for key, value in versions.items():
+            self.assertNotRegex(value, dynamic, f"gradle.properties {key}={value}")
 
     def test_every_dependency_and_plugin_version_is_fixed(self):
         files = [ROOT / "build.gradle", ROOT / "settings.gradle", ROOT / "common" / "build.gradle"]
