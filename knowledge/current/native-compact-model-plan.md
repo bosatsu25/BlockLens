@@ -27,7 +27,7 @@ and third-person frames, all-enabled composition, active external priority, relo
 on every target. Add fail-closed collectors, all common/coverage/PIT/build/audit/size gates, exact-head
 hosted normal/Shader/Vulkan/BBE CI and independent review before merge.
 Do not claim original pixels or an FPS improvement; palette boat/entity/GUI frames and other pack
-behaviors remain distinct Issue #64 work until independently established.
+behaviors remained distinct Issue #64 work until independently established.
 
 The bounded policy contains 42 concrete profiles (40 legacy display roles plus two modern bed
 aliases), reusing 129 immutable numeric poses. Six vanilla children that formerly selected a

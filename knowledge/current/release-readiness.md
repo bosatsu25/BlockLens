@@ -4,7 +4,7 @@ Status: **current publication boundary plus immutable historical release evidenc
 
 ## Current release line: 0.4
 
-BlockLens **0.4** (latest patch: [GitHub Releases](https://github.com/bosatsu25/BlockLens/releases/latest)) provides **61 independently configurable capabilities** across **Minecraft 26.1.2, 26.2, and 26.3**. Every verified main merge publishes the next v0.4.N patch: `release-build` rebuilds each target with the release version, and `release` revalidates the budgets, metadata and icon, writes `SHA256SUMS.txt` and publishes three JARs ([ci-release.md](ci-release.md)). Only the latest release keeps its JARs. Each JAR must stay within **256,000 B (250 KiB)**; the absolute ceiling stays **1,183,432 B**. This section names the line rather than a patch version, because the next merge makes any pinned patch stale.
+BlockLens **0.4** (latest patch: [GitHub Releases](https://github.com/bosatsu25/BlockLens/releases/latest)) provides **61 independently configurable capabilities** across **Minecraft 26.1.2, 26.2, and 26.3**. Every verified main merge that changes more than documentation publishes the next v0.4.N patch: `release-build` rebuilds each target with the release version, and `release` revalidates the budgets, metadata and icon, writes `SHA256SUMS.txt` and publishes three JARs; a merge that changes only documentation publishes nothing ([ci-release.md](ci-release.md)). Only the latest release keeps its JARs. Each JAR must stay within **256,000 B (250 KiB)**; the absolute ceiling stays **1,183,432 B**. This section names the line rather than a patch version, because the next merge makes any pinned patch stale.
 
 ## Historical release: v0.4.0 resource-pack native profiles
 

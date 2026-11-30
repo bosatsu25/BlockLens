@@ -36,7 +36,8 @@ Retained atlas pixels and standalone decodes are checked for 18 old-path roles o
 19 current roles on 26.2/26.3. Transparent RGB filled by vanilla mipmap generation is excluded
 from visible-color comparisons; alpha is always checked. UI save/discard/failure and external
 priority checks pass. These are representative block frames and texture-loader/atlas proofs;
-separate boat/entity/GUI screenshot coverage and the other Issue #64 behaviors remain outstanding.
+separate boat/entity/GUI screenshot coverage and the other Issue #64 behaviors remained outstanding at this PR
+and were delivered by the later native plans before the issue closed.
 The added mandatory CI collector requires all six frames and each native manifest control.
 The full packaged 26.3 graph also passes and exits normally (8m21s), including both languages,
 all categories, compact layout, analyzers, scene filters, builder tools, extensions and cleanup.

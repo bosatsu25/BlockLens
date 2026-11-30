@@ -1,10 +1,10 @@
 # BlockLens Current Roadmap
 
-Status: **M0-M9 and P0-P5 complete / the 0.4 patch line is published on every verified main merge / Next target: the Minecraft 26.4 transition**
+Status: **M0-M9 and P0-P5 complete / the 0.4 patch line is published on every verified non-documentation main merge / Next target: the Minecraft 26.4 transition**
 
 ## Current release and development boundary
 
-Current release line: BlockLens **0.4** (latest patch: [GitHub Releases](https://github.com/bosatsu25/BlockLens/releases/latest)), shipping **61 independently configurable capabilities** across **Minecraft 26.1.2, 26.2, and 26.3**. Every verified main merge publishes the next v0.4.N patch with three JARs and `SHA256SUMS.txt` ([ci-release.md](ci-release.md)), so this file names the line, not a patch version. The capability count is `CapabilityId.values().length`, which includes the original 37 source reference controls.
+Current release line: BlockLens **0.4** (latest patch: [GitHub Releases](https://github.com/bosatsu25/BlockLens/releases/latest)), shipping **61 independently configurable capabilities** across **Minecraft 26.1.2, 26.2, and 26.3**. Every verified main merge that changes more than documentation publishes the next v0.4.N patch with three JARs and `SHA256SUMS.txt` ([ci-release.md](ci-release.md)), so this file names the line, not a patch version. The capability count is `CapabilityId.values().length`, which includes the original 37 source reference controls.
 
 Historical notes: after v0.3.0, PR #60 retired the ancient-debris world analyzer and Masa/Litematica schematic comparison (55 capabilities at that point). v0.4.0 (2026-10-11) shipped the resource-pack native profiles with 55; later 0.4 patches brought the catalog to 61.
 
