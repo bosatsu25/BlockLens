@@ -250,9 +250,21 @@ The release targets `b440d43904e2a93236549efc571b7cc127622352`. Successful main 
 
 The release was produced from successful `main` CI **#245 / `34768792311`** at commit `a4b63087004d687c3c8223d0d95c6c95fb2c5156`. Release run **#3 / `34769093202`** published the exact CI-verified JAR bytes plus `SHA256SUMS.txt`.
 
-## Published v0.2.2 environment
+## Current environment (0.4 line)
 
-| Item | Current verified contract |
+| Item | Contract |
+| --- | --- |
+| Minecraft | **26.1.2**, **26.2** and **26.3**, one JAR per version |
+| Loader | Fabric Loader **0.19.5+** |
+| Fabric API | required; built against **0.155.2+26.1.2** / **0.160.0+26.2** / **0.162.0+26.3** |
+| Java | **25+** |
+| Side | **Client only** |
+| Server-side BlockLens | Not required |
+| Shader, Vulkan and resource packs | see [Compatibility scope](#compatibility-scope) |
+
+## Published v0.2.2 environment (historical)
+
+| Item | Verified contract at v0.2.2 |
 | --- | --- |
 | Minecraft | **26.1.2** and **26.2** |
 | Loader | Fabric Loader **0.19.3+** |
@@ -264,7 +276,7 @@ The release was produced from successful `main` CI **#245 / `34768792311`** at c
 | Shader-ON | not yet claimed as supported |
 | Minecraft 26.2 Vulkan | experimental |
 
-Issue [#31](https://github.com/bosatsu25/BlockLens/issues/31) tracks the development shader/backend matrix and remaining third-party pack and renderer boundaries. Its results do not change the published v0.2.2 environment above. Core M5 Issue #5 is complete.
+Issue [#31](https://github.com/bosatsu25/BlockLens/issues/31) (closed 2026-10-10) defined the shader/backend matrix and third-party pack boundaries; its results are in [external compatibility](knowledge/current/external-compatibility.md) and do not change the historical v0.2.2 environment above. Core M5 Issue #5 is complete.
 
 ## Technology foundation
 

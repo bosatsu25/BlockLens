@@ -1,6 +1,6 @@
 # Native supplied-pack palette implementation
 
-Issue #64 remains open. Preserve the first 55 capabilities, saved keys, default preset,
+Issue #64 closed on 2026-10-12; this plan is the record of how it was delivered. It preserved the first 55 capabilities, saved keys, default preset,
 original 37-capability baseline and reserved removed bits 46 and 56.
 
 Append an independent, default-off `outline.pale_oak_neutral` at bit 57. Shared pure policy
