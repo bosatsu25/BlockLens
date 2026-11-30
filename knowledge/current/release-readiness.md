@@ -1,14 +1,18 @@
 # BlockLens M9 Release Readiness
 
-## v0.4.0 resource-pack native profiles candidate
-
-Source mainline keeps 55 independent capabilities while adding Eater Clear, Small Handhelds, and ore-glow shortcuts under the 200 KiB ceiling. The input artwork and OptiFine CTM edge connections are not redistributed. The 3-version CI and release workflow must pass at the exact final SHA before publication. See [resource-pack source audit](resourcepack-native-profiles.md). The v0.3.0 data below is historical publication evidence.
-
 Status: **current publication boundary plus immutable historical release evidence**
 
-## Current release: v0.3.0
+## Current release line: 0.4
 
-BlockLens **v0.3.0** expands product coverage to **57 independently configurable capabilities** across **Minecraft 26.1.2, 26.2, and 26.3**, completing P1-P5 migration, bounded world analyzers, scene filters, builder assist, ore extension APIs, synchronized conventional tags, pinned Sodium terrain integration, private reference-pack validation (#31), and comprehensive codebase hardening (#57).
+BlockLens **0.4** (latest patch: [GitHub Releases](https://github.com/bosatsu25/BlockLens/releases/latest)) provides **61 independently configurable capabilities** across **Minecraft 26.1.2, 26.2, and 26.3**. Every verified main merge that changes more than documentation publishes the next v0.4.N patch: `release-build` rebuilds each target with the release version, and `release` revalidates the budgets, metadata and icon, writes `SHA256SUMS.txt` and publishes three JARs; a merge that changes only documentation publishes nothing ([ci-release.md](ci-release.md)). Only the latest release keeps its JARs. Each JAR must stay within **256,000 B (250 KiB)**; the absolute ceiling stays **1,183,432 B**. This section names the line rather than a patch version, because the next merge makes any pinned patch stale.
+
+## Historical release: v0.4.0 resource-pack native profiles
+
+v0.4.0 (2026-10-11) kept 55 independent capabilities while adding Eater Clear, Small Handhelds, and ore-glow shortcuts under the then-current 200 KiB ceiling. The input artwork and OptiFine CTM edge connections are not redistributed. See [resource-pack source audit](resourcepack-native-profiles.md).
+
+## Historical release: v0.3.0
+
+BlockLens **v0.3.0** expanded product coverage to **57 independently configurable capabilities** across **Minecraft 26.1.2, 26.2, and 26.3**, completing P1-P5 migration, bounded world analyzers, scene filters, builder assist, ore extension APIs, synchronized conventional tags, pinned Sodium terrain integration, private reference-pack validation (#31), and comprehensive codebase hardening (#57).
 
 | Minecraft | Target | Capabilities | Release ceiling |
 | --- | --- | ---: | ---: |
@@ -25,7 +29,7 @@ BlockLens **v0.3.0** expands product coverage to **57 independently configurable
 | 26.1.2 | `BlockLens-26.1.2-v0.2.2.jar` | **102,607 B** | `132312d74c1b160795a22a8dd1afa97c61eef3ced8b181c1b2eddc052f0a28e5` |
 | 26.2 | `BlockLens-26.2-v0.2.2.jar` | **102,644 B** | `4e9dbf5bfb4971c7a30e8c69a37240b3637a35b0c25475e5cfdc584195e6f11f` |
 
-Current gates are the user-authorized **256,000 B (250 KiB)** development and product release ceiling (raised from 200 KiB on 2026-10-27), and **1,183,432 B** absolute ceiling. Historical 100 KiB statements below describe v0.1.0/v0.2.0, not current policy. External shader/pack/Vulkan combinations remain #31; M8 diagnostic implementation is merged through PR #45/#47, while #43 completed its measured test-environment exception, retaining the unproven historical cause. See [roadmap.md](roadmap.md).
+Current gates are the user-authorized **256,000 B (250 KiB)** development and product release ceiling (raised from 200 KiB on 2026-10-27), and **1,183,432 B** absolute ceiling. Historical 100 KiB statements below describe v0.1.0/v0.2.0, not current policy. External shader/pack/Vulkan combinations were completed under #31 and are recorded in [external-compatibility.md](external-compatibility.md); M8 diagnostic implementation is merged through PR #45/#47, while #43 completed its measured test-environment exception, retaining the unproven historical cause. See [roadmap.md](roadmap.md).
 
 Current packaging permits exactly one owned `blocklens-runtime` container with exact compiled-byte, metadata and recursive privacy audits; see [runtime-packaging.md](runtime-packaging.md). The historical blanket nested-JAR prohibition below is replaced only for this owned container. Third-party dependency containers remain forbidden.
 
@@ -158,7 +162,9 @@ shared no-growth baseline:           95,333 B
 
 The **100 KiB release budget was not relaxed**.
 
-## Release chain
+## Historical release chain (v0.1.0 – v0.4.7)
+
+This chain promoted the exact CI bytes through a separate `workflow_run` Release workflow. It skipped every merge after v0.4.7 because the version never changed, and was replaced by the release jobs inside `ci.yml`; the current chain is [ci-release.md](ci-release.md) § Release.
 
 ```mermaid
 flowchart TD
@@ -187,7 +193,7 @@ flowchart TD
 - exact raw runtime artifacts from that CI run are used;
 - downloaded payloads must be valid JARs;
 - mod/Minecraft/client/icon metadata is checked before upload;
-- current 200 KiB development/release and absolute maximum budgets are rechecked;
+- the development/release and absolute maximum budgets of the time are rechecked;
 - publication is idempotent by `mod_version` / tag;
 - SHA-256 checksums are generated;
 - the final release asset set is verified after publication.
@@ -226,7 +232,7 @@ Not currently claimed:
 - universal third-party resource-pack compatibility
 - Minecraft 26.2 Vulkan as stable support
 
-Minecraft 26.2 / 26.3 Vulkan remains unverified. Issue #31 is the authority for external shader/resource-pack/Vulkan compatibility; completed #5 tracks historical core M5 parity. These combinations are outside the advertised default OpenGL boundary.
+The list above is the v0.1.0 boundary. Since then, Minecraft 26.2 / 26.3 Vulkan on the recorded Mesa software driver passes the M3/M5 fixtures in the CI matrix and stays labelled experimental; the pinned shader, resource-pack and Vulkan results completed under #31 are recorded in [external-compatibility.md](external-compatibility.md). Completed #5 tracks historical core M5 parity. These combinations remain outside the advertised default OpenGL boundary.
 
 ## M9 exit checklist
 

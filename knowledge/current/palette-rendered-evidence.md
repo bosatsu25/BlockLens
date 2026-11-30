@@ -1,6 +1,6 @@
 # Rendered pale-oak object evidence
 
-Issue #64 requires actual rendering beyond texture decoding. Preserve the palette control, frozen keys/defaults and all three supported targets. Native scenes cover boat, chest boat, standing sign, hanging sign and both blank sign editors. Every scene captures AIR, OFF, ON, restored and all-enabled frames. A test-only scoped GUI hook hides only the sign background for AIR and resets in finally. The hanging support remains identical in AIR/OFF/ON. Fixtures contain no user text or inventory.
+Issue #64 required actual rendering beyond texture decoding. Preserve the palette control, frozen keys/defaults and all three supported targets. Native scenes cover boat, chest boat, standing sign, hanging sign and both blank sign editors. Every scene captures AIR, OFF, ON, restored and all-enabled frames. A test-only scoped GUI hook hides only the sign background for AIR and resets in finally. The hanging support remains identical in AIR/OFF/ON. Fixtures contain no user text or inventory.
 
 Select visible OFF foreground against paired AIR independent of illumination color. Require at least80 samples,95-percent retention, warm-chroma reduction>=2 and brightness-normalized reduction>=4 permille, non-flat grain with variance0.5..2 and correlation>=0.9, and mean brightness difference<=48. Restoration retains99 percent, correlation>=0.99 and mean absolute RGB difference<=4. Missing/black/flat/shuffled/unchanged/uniform-dimming and support-only recoloring negative controls remain required.
 

@@ -1,6 +1,8 @@
 # Supplied-pack parity reassessment — 2026-10-12
 
-Status: Issue #64 remains OPEN. A preset, resource lookup or passing build does not establish
+Status: Issue #64 closed as completed on 2026-10-12, after the native palette (PR #69), simplified
+terrain (PR #72) and connected ore (PR #74) work this reassessment called for. The guidance below is
+the record of what the open issue required. A preset, resource lookup or passing build does not establish
 complete source behavior. Preserve all current 55 controls, original 37 source identities,
 configuration keys/defaults, three supported versions and the 204800-byte runtime budgets.
 
@@ -43,7 +45,7 @@ OFF/ON/reload controls. Reserve removed capability bits 46 and 56 if new identit
 
 Run all three native clients, the current-head common/coverage/mutation gates, reproducible artifact
 and size checks, eight shader/backend rows and both exact BBE rows. Review the exact resulting
-commit independently. Keep Issue #64 open until its required implementations and evidence exist.
+commit independently. Issue #64 stayed open until its required implementations and evidence existed.
 
 The six-pack resource experiment is explicitly forced-load outside the declared formats for some
 26.2/26.3 inputs. Resource-manager resolution alone does not establish item/entity/GUI rendering,

@@ -1,28 +1,30 @@
 # BlockLens Current Roadmap
 
-> **After v0.3.0:** PR #60 retires the ancient-debris world analyzer and Masa/Litematica schematic comparison. Development catalog: 55 capabilities, including the original 37 source reference controls. Historical release/CI metrics below remain unchanged.
-
-Status: **M0-M9 and P0-P5 complete / v0.3.0 published / Next target: v0.4.0 (Minecraft 26.4 transition)**
+Status: **M0-M9 and P0-P5 complete / the 0.4 patch line is published on every verified non-documentation main merge / Next target: the Minecraft 26.4 transition**
 
 ## Current release and development boundary
 
-Published stable release: **[v0.3.0](https://github.com/bosatsu25/BlockLens/releases/tag/v0.3.0)**, shipping **57 independently configurable capabilities** across **Minecraft 26.1.2, 26.2, and 26.3**. It encompasses all P0-P5 migrations (lightweight visuals, world analyzers, scene filters, builder assist, ore extension APIs, synchronized conventional tags, pinned Sodium terrain integration, private reference-pack validation, and comprehensive codebase hardening).
+Current release line: BlockLens **0.4** (latest patch: [GitHub Releases](https://github.com/bosatsu25/BlockLens/releases/latest)), shipping **61 independently configurable capabilities** across **Minecraft 26.1.2, 26.2, and 26.3**. Every verified main merge that changes more than documentation publishes the next v0.4.N patch with three JARs and `SHA256SUMS.txt` ([ci-release.md](ci-release.md)), so this file names the line, not a patch version. The capability count is `CapabilityId.values().length`, which includes the original 37 source reference controls.
+
+Historical notes: after v0.3.0, PR #60 retired the ancient-debris world analyzer and Masa/Litematica schematic comparison (55 capabilities at that point). v0.4.0 (2026-10-11) shipped the resource-pack native profiles with 55; later 0.4 patches brought the catalog to 61.
+
+Historical published release: **[v0.3.0](https://github.com/bosatsu25/BlockLens/releases/tag/v0.3.0)**, shipping **57 independently configurable capabilities** across **Minecraft 26.1.2, 26.2, and 26.3**. It encompasses all P0-P5 migrations (lightweight visuals, world analyzers, scene filters, builder assist, ore extension APIs, synchronized conventional tags, pinned Sodium terrain integration, private reference-pack validation, and comprehensive codebase hardening).
 
 Historical published release: [v0.2.2](https://github.com/bosatsu25/BlockLens/releases/tag/v0.2.2), target `46ae5ccb1e60c92acd796acb0e2b10e740f9dcfc`, shipping 40 capabilities for 26.1.2 / 26.2.
 
-Current size policy is **256,000 B (250 KiB)** for both development and release gates, explicitly authorized by the user on 2026-10-27 for the pack-level decal layer (previously 204,800 B / 200 KiB from 2026-10-11). The **1,183,432 B** absolute ceiling and runtime/quality guards are unchanged. Older 100/140/150 KiB limits and measurements below are historical evidence. See [remaining-delivery.md](remaining-delivery.md).
+Current size policy is **256,000 B (250 KiB)** per JAR for both development and release gates, explicitly authorized by the user on 2026-10-27 for the pack-level decal layer (previously 204,800 B / 200 KiB from 2026-10-11). The **1,183,432 B** absolute ceiling and runtime/quality guards are unchanged. Older 100/140/150 KiB limits and measurements below are historical evidence. See [remaining-delivery.md](remaining-delivery.md).
 
-## Future target migration: Minecraft 26.4 & 26.1.2 deprecation (v0.4.0)
+## Future target migration: Minecraft 26.4 & 26.1.2 deprecation
 
 As authorized on 2026-10-11 (Plan A adoption):
 - BlockLens maintains a rolling 3-version support model.
-- Current stable release (`v0.3.0`): supports Minecraft **26.1.2**, **26.2**, and **26.3**.
-- Mojang currently provides development snapshots for 26.4 (latest `26.4-snapshot-3`, with official general availability scheduled for Winter 2026).
+- Current release line (0.4): supports Minecraft **26.1.2**, **26.2**, and **26.3**.
+- On 2026-10-11 Mojang provided development snapshots for 26.4 (latest then `26.4-snapshot-3`, with official general availability scheduled for Winter 2026).
 - Upon official general availability of Minecraft **26.4**:
   1. Retire Minecraft **26.1.2** support (removing legacy GLFW/OpenGL fallback constraints and the `versions/mc26_1_2` module).
   2. Add Minecraft **26.4** support (`versions/mc26_4`).
-  3. The three supported release targets will become **26.2**, **26.3**, and **26.4** for the **v0.4.0** release.
-  4. Until the official 26.4 release is published by Mojang, v0.3.0 remains the stable production baseline on 26.1.2, 26.2, and 26.3.
+  3. The three supported release targets become **26.2**, **26.3**, and **26.4**. The plan named this release v0.4.0, but v0.4.0 shipped on 2026-10-11 with the resource-pack native profiles, so the transition starts a new line by raising `mod_version` ([ci-release.md](ci-release.md)); its number is chosen when the work starts.
+  4. Until the official 26.4 release is published by Mojang, the 0.4 line remains the production baseline on 26.1.2, 26.2, and 26.3.
 
 ## Remaining implementation graph
 

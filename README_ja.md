@@ -251,9 +251,21 @@ release targetは`b440d43904e2a93236549efc571b7cc127622352`です。成功した
 
 成功した`main` CI **#245 / `34768792311`**、commit `a4b63087004d687c3c8223d0d95c6c95fb2c5156`から生成され、Release run **#3 / `34769093202`** がCI検証済みJARと`SHA256SUMS.txt`をそのまま公開しました。
 
-## 公開済みv0.2.2の対応環境
+## 現行の対応環境（0.4系）
 
-| 項目 | 現在の検証済みcontract |
+| 項目 | contract |
+| --- | --- |
+| Minecraft | **26.1.2** / **26.2** / **26.3**（版ごとに1つのJAR） |
+| Loader | Fabric Loader **0.19.5以上** |
+| Fabric API | 必須。**0.155.2+26.1.2** / **0.160.0+26.2** / **0.162.0+26.3** でbuild |
+| Java | **25以上** |
+| 動作側 | **Client only** |
+| Server側BlockLens | 不要 |
+| Shader・Vulkan・リソースパック | [Compatibility Scope](#compatibility-scope)を参照 |
+
+## 公開済みv0.2.2の対応環境（歴史的記録）
+
+| 項目 | v0.2.2時点の検証済みcontract |
 | --- | --- |
 | Minecraft | **26.1.2** / **26.2** |
 | Loader | Fabric Loader **0.19.3以上** |
@@ -265,7 +277,7 @@ release targetは`b440d43904e2a93236549efc571b7cc127622352`です。成功した
 | Shader-ON | 現時点では対応を主張しない |
 | Minecraft 26.2 Vulkan | experimental |
 
-Issue [#31](https://github.com/bosatsu25/BlockLens/issues/31)で、開発版のShader・描画バックエンドの試験結果と、残る第三者パック・描画経路の対応範囲を追跡します。その結果によって、上記の公開済みv0.2.2の確認範囲が変わることはありません。M5のコア実装を扱うIssue #5は完了済みです。
+Issue [#31](https://github.com/bosatsu25/BlockLens/issues/31)（2026-10-10完了）でShader・描画バックエンドの試験と第三者パック・描画経路の対応範囲を定め、結果は[外部互換性](knowledge/current/external-compatibility.md)に記録しています。上記の歴史的なv0.2.2の確認範囲は変わりません。M5のコア実装を扱うIssue #5は完了済みです。
 
 ## 技術基盤
 

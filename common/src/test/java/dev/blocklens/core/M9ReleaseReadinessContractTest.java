@@ -182,6 +182,32 @@ final class M9ReleaseReadinessContractTest {
         }
     }
 
+    @Test
+    void specificationNamesTheCurrentReleaseLineAndCapabilityCountWithoutPinningAPatch() throws IOException {
+        // roadmap.md and release-readiness.md called v0.3.0 (57 capabilities) the current release for
+        // more than a month of v0.4.N patches; they now follow the README rule above.
+        String latest = "[GitHub Releases](https://github.com/bosatsu25/BlockLens/releases/latest)";
+        String capabilities = "**" + CapabilityId.values().length + " independently configurable capabilities**";
+        String roadmap = Files.readString(root().resolve("knowledge/current/roadmap.md"));
+        String readiness = Files.readString(root().resolve("knowledge/current/release-readiness.md"));
+        String roadmapCurrent = line(roadmap, "Current release line: BlockLens **0.4** (latest patch: ");
+        String readinessCurrent = line(readiness, "BlockLens **0.4** (latest patch: ");
+        for (String current : List.of(roadmapCurrent, readinessCurrent)) {
+            assertTrue(current.contains(latest), current);
+            assertTrue(current.contains(capabilities), "capability count must be CapabilityId.values(): " + current);
+            assertFalse(current.matches(".*v\\d+\\.\\d+\\.\\d+.*"), "a pinned patch version goes stale: " + current);
+        }
+        assertTrue(readiness.indexOf("## Current release line: 0.4") < readiness.indexOf("## Historical release: v0.3.0"),
+                "the current line comes before the historical releases");
+        for (String text : List.of(roadmap, readiness)) {
+            assertFalse(text.contains("Published stable release: **[v0.3.0]"), "v0.3.0 is historical");
+            assertFalse(text.contains("## Current release: v0.3.0"), "v0.3.0 is historical");
+            assertFalse(text.contains("Current stable release (`v0.3.0`)"), "v0.3.0 is historical");
+            assertFalse(java.util.regex.Pattern.compile("(?<!then-)current 200 KiB").matcher(text).find(),
+                    "the current ceiling is 256,000 B; 200 KiB may only be named as the then-current ceiling");
+        }
+    }
+
     private static String line(String text, String prefix) {
         return text.lines().filter(candidate -> candidate.startsWith(prefix)).findFirst()
                 .orElseThrow(() -> new AssertionError("missing line starting with " + prefix));
