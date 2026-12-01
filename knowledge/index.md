@@ -38,6 +38,8 @@ Read these before implementation or review:
 
 27. [`current/pack-cost-comparison.md`](current/pack-cost-comparison.md) — pack-vs-mod load, memory, meshing and frame cost comparison on all three lines, the clean-room structural twin of the source pack, and the claim rules
 
+28. [`current/security.md`](current/security.md) — supply-chain and workflow security audit, the controls that keep it narrow, and the repository settings left to the owner
+
 ## Historical-baseline rule
 
 The source M0 documents remain authoritative **historical baseline evidence** for the first 37 capabilities. Post-v0.1.0 additive product work must not rewrite those source facts.
